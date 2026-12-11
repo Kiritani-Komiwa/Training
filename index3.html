@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Surat maaf</title>
+<meta name="claude:search" content="Halaman surat permintaan maaf yang tulus untuk seorang teman, bernuansa warna bendera aroace. Ada amplop yang bisa dibuka dan lentera yang terbang. Pembaca bisa memilih tanggapan tanpa paksaan. Teksnya mudah diganti.">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <button id="buka"><span class="tutup"></span><span class="segel"></span><span class="ajak">Ketuk untuk membuka</span></button>
+  <article class="isi" hidden>
+    <h1>Untuk <span id="nama"></span>, aku minta maaf.</h1>
+    <p>Aku sudah <span id="salah"></span>. Itu salahku, dan aku tidak mau mencari alasan.</p>
+    <p>Waktu itu aku sedang merasa rendah diri. Aku takut tidak cukup berarti bagimu, lalu mendesakmu supaya aku merasa tenang. Itu bukan alasan, dan bukan tugasmu untuk memperbaikinya.</p>
+    <p>Aku mengerti itu mungkin membuatmu <span id="dampak"></span>. Perasaanmu valid.</p>
+    <p>Kamu tidak perlu menjelaskan atau membuktikan dirimu kepadaku. Aku menghargai kamu apa adanya, termasuk sebagai orang aroace, beserta batasan yang kamu punya.</p>
+    <p>Ke depannya, aku akan <span id="janji"></span>.</p>
+    <p>Kamu tidak wajib memaafkanku atau membalas sekarang. Ambil waktu sebanyak yang kamu butuhkan.</p>
+    <p class="ttd">Dari temanmu,<br><span id="pengirim"></span></p>
+    <div class="pilihan">
+      <button aria-pressed="false" data-balas="Terima kasih sudah membaca.">Sudah kubaca</button>
+      <button aria-pressed="false" data-balas="Tentu. Aku tidak akan mendesakmu.">Aku butuh waktu</button>
+      <button aria-pressed="false" data-balas="Terima kasih. Kabari aku kapan kamu nyaman.">Boleh ngobrol</button>
+    </div>
+    <p id="jawab" aria-live="polite"></p>
+    </article>
+</main>
+<script>
+// ===== GANTI BAGIAN INI SAJA =====
+const isi = {
+  nama: "Nama Dia",
+  salah: "memaksamu, padahal kamu sudah bilang tidak",
+  dampak: "tidak nyaman, kesal, atau tidak dihargai",
+  janji: "menerima jawaban “tidak” tanpa mendesak, dan belajar mengurus rasa rendah diriku sendiri",
+  pengirim: "Namamu"
+};
+// =================================
+for (const k in isi) document.getElementById(k).textContent = isi[k];
+const tombol = document.querySelectorAll(".pilihan button");
+tombol.forEach(b => b.onclick = () => {
+  tombol.forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.getElementById("jawab").textContent = b.dataset.balas;
+});
+const amplop = document.getElementById("buka");
+amplop.onclick = () => {
+  amplop.classList.add("terbuka");
+  setTimeout(() => {
+    amplop.hidden = true;
+    document.querySelector(".isi").hidden = false;
+  }, 1000);
+};
+const warna = ["#e38d00", "#edce00", "#ffffff", "#62b0dd"];
+for (let i = 0; i < 14; i++) {
+  const l = document.createElement("div");
+  l.className = "lentera";
+  l.setAttribute("aria-hidden", "true");
+  l.style.cssText = `--w:${warna[i % 4]};left:${(i * 37) % 100}%;scale:${.5 + (i % 4) / 5};animation-duration:${12 + i % 7}s;animation-delay:-${i * 2}s`;
+  document.body.prepend(l);
+}
+</script>
+</body>
+</html>
